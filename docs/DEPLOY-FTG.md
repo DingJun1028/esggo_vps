@@ -5,7 +5,27 @@
 
 ---
 
-## 方案 A：Vercel（最快，5 分鐘）
+## 線上狀態
+
+- **ESGGO app：** `http://161.118.252.147/`
+- **墾趣官網：** `http://161.118.252.147/ftg/`
+
+---
+
+## HTTPS / SSL（certbot 已安裝在 VPS）
+
+```bash
+# 在 VPS 上（先確認 domain DNS 已指向 161.118.252.147）
+sudo certbot --nginx -d your-domain.com -d www.your-domain.com
+# nginx config 會自動被 certbot 修改為 HTTPS
+
+# 測試自動續約
+sudo certbot renew --dry-run
+```
+
+---
+
+## 手動上傳（fallback）
 
 1. 到 https://vercel.com/new 建立專案
 2. Import `ftg-tours-website` 資料夾或上傳 zip
