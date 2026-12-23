@@ -13,7 +13,11 @@ if command -v apt-get >/dev/null; then
   # 官方套件（Oracle 維護的 repo）
   if ! apt-get install -y oracle-cloud-agent 2>/dev/null; then
     echo "  apt 直接裝失敗，改用手動 repo 腳本"
-    curl -fsSL https://objectstorage.${OCI_REGION:?部署需自填 OCI_REGION}.oraclecloud.com/n/cloudbridge/b/installscript/o/install.sh -o /tmp/oc_agent_install.sh 2>/dev/null || true
+    if [ -n "${OCI_REGION:-}" ]; then
+      curl -fsSL "https://objectstorage.${OCI_REGION}.oraclecloud.com/n/cloudbridge/b/installscript/o/install.sh" -o /tmp/oc_agent_install.sh 2>/dev/null || true
+    else
+      echo "  OCI_REGION 未設定，跳過手動 repo 腳本下載（不阻擋既有服務啟用）"
+    fi
     # 若無網路取官方腳本，則嘗試 snap/手動啟用已存在服務
   fi
 fi
