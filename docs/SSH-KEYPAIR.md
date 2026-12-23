@@ -31,7 +31,7 @@ cat C:\Users\dingj\.ssh\esggo_vps_v2.pub
 ## 4. Test SSH
 
 ```powershell
-ssh -i C:\Users\dingj\.ssh\esggo_vps_v2.pub ubuntu@161.118.248.180
+ssh -i C:\Users\dingj\.ssh\esggo_vps_v2.pub ubuntu@<VPS_HOST>
 ```
 
 ## 5. GitHub SSH (repo)

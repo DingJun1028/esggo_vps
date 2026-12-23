@@ -26,7 +26,7 @@
 
 | Secret 名 | 來源 | 範例/說明 |
 |-----------|------|----------|
-| `OCI_REGION` | `vps-bastion.py` REGION | `ap-singapore-1` |
+| `OCI_REGION` | `vps-bastion.py` REGION | `<REGION>` |
 | `OCI_TENANCY_OCID` | `~/.oci/config` 的 `tenancy=` | `<TENANCY_OCID>` |
 | `OCI_USER_OCID` | `~/.oci/config` 的 `user=` | `<USER_OCID>` |
 | `OCI_API_FINGERPRINT` | `~/.oci/config` 的 `fingerprint=` | `xx:xx:...:xx` |
@@ -54,7 +54,7 @@ push 一個空改動（或 Actions 頁手動 Run workflow，deploy_mode 選 bast
 
 | Secret 名 | 值 |
 |-----------|-----|
-| `VPS_HOST` | `161.118.248.180` |
+| `VPS_HOST` | `<VPS_HOST>` |
 | `VPS_USER` | `root`（或留空，workflow 預設 root） |
 | `VPS_SSH_KEY` | VPS 私鑰（對應 `/root/.ssh/authorized_keys` 裡的 ed25519 公鑰） |
 

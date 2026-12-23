@@ -49,7 +49,7 @@ curl -i https://<your-domain>/api/health || echo "FAIL EXTERNAL HEALTH"
 
 ```bash
 # SSH 免密
-ssh -o BatchMode=yes -i ~/.ssh/esggo_vps_v2 ubuntu@161.118.248.180 "echo OK" || echo "SSH FAIL"
+ssh -o BatchMode=yes -i ~/.ssh/esggo_vps_v2 ubuntu@<VPS_HOST> "echo OK" || echo "SSH FAIL"
 
 # deploy 權限
 sudo -u deploy -H bash -c 'cd /opt/esggo && git status --short' || echo "deploy user missing"

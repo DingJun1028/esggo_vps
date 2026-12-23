@@ -12,8 +12,8 @@
 |------|-----|
 | 機型 | Oracle Cloud Always Free — VM.Standard.A1.Flex (ARM64 / aarch64) |
 | OS | Ubuntu 24.04 |
-| 公網 IP | 161.118.248.180 |
-| 私網 IP | 10.0.0.119 (enp0s6) |
+| 公網 IP | <VPS_HOST> |
+| 私網 IP | <PRIVATE_IP> (enp0s6) |
 | 公開端口 | 僅 80 / 443（22、8042 公網已關） |
 | 程序管理 | PM2 (fork mode) + systemd 開機自啟 |
 | Web 伺服器 | nginx (master pid 1431) |
@@ -76,7 +76,7 @@ PM2 程序:
 | API 健康 | https://esggo.co/api/health | 200 |
 | Gateway (路徑) | https://esggo.co/omniagent-gateway/status | 200 |
 | **Gateway (子域)** | **https://omniagent.esggo.co/status** | **200 (2026-07-10 新建)** |
-| Gateway (裸 IP) | http://161.118.248.180:8642/status | 200 |
+| Gateway (裸 IP) | http://<VPS_HOST>:8642/status | 200 |
 
 ---
 
@@ -140,7 +140,7 @@ pm2 save
 經 Cloudflare API 建立獨立 gateway 子域：
 
 1. **DNS A 記錄**（Cloudflare API）
-   - `omniagent.esggo.co → 161.118.248.180`，proxied=true
+   - `omniagent.esggo.co → <VPS_HOST>`，proxied=true
 2. **VPS nginx** 新增 `omniagent-sub` 站
    - `server_name omniagent.esggo.co; listen 80;`
    - `proxy_pass http://127.0.0.1:8642;`（含 `/ws` WebSocket）
@@ -149,7 +149,7 @@ pm2 save
 3. **Cloudflare zone SSL** 設為 `flexible`（解 526 Invalid SSL certificate）
 
 > 曾嘗試 certbot DNS-01 簽子域證書，但 certbot 在 VPS 端報
-> `Error determining zone_id: 9109 Cannot use the access token from location: 161.118.248.180`
+> `Error determining zone_id: 9109 Cannot use the access token from location: <VPS_HOST>`
 > （Cloudflare 對該 token 有來源 IP 限制）。故改用 flexible 模式（VPS 不需證書）。
 > 若要 Full(strict)，需從本機（不被 IP 限制）跑 certbot 簽證再傳 VPS。
 

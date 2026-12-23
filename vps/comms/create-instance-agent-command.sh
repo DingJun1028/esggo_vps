@@ -5,7 +5,7 @@ set -euo pipefail
 
 SCRIPT_PATH="${1:-/c/var/www/esggo/vps/comms/vps-agent-v2.sh}"
 INSTANCE_ID="${2:-}"
-REGION="${OCI_REGION:-ap-southeast-1}"
+REGION="${OCI_REGION:?部署需自填 OCI_REGION}"
 
 if [ ! -f "$SCRIPT_PATH" ]; then
   echo "ERROR missing script: $SCRIPT_PATH"

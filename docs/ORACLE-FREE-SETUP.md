@@ -76,7 +76,7 @@
    - **Compartment:** `dingjunhong1028`
 4. 建立後進入 Load Balancer 詳細頁：
    - **Backend Sets** → **Add Backend**
-     - IP: `161.118.252.147`
+     - IP: `<VPS_HOST>`
      - Port: `3000`
    - **Health Check:**
      - Protocol: HTTP
