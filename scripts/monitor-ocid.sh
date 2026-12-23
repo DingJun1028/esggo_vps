@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 echo "[occ] checking capacity..."
-REGION="${OCI_REGION:-ap-singapore-1}"
+REGION="${OCI_REGION:?部署需自填 OCI_REGION}"
 TENANCY="${OCI_TENANCY:-}"
 if [ -z "$TENANCY" ]; then
   echo "[occ] ERROR: OCI_TENANCY not set"; exit 1

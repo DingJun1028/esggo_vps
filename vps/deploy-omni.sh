@@ -57,7 +57,11 @@ echo "=== [4/4] 啟動終端健全度審查 ==="
 sleep 4
 if curl -fsS "http://127.0.0.1:$PORT$HEALTHCHECK_PATH" >/dev/null 2>&1; then
   echo "=== [5T ALL COMPLIANT] ESGGO 全端平台已成功在 Oracle Cloud 上線！ ==="
-  echo "請至瀏覽器直接存取: http://161.118.248.180:$PORT"
+  if [ -n "${VPS_HOST:-}" ]; then
+    echo "請至瀏覽器直接存取: http://${VPS_HOST}:$PORT"
+  else
+    echo "VPS_HOST 未設定：請以 VPS 實際位址存取 :$PORT（勿用 localhost，那是操作者本機）"
+  fi
 else
   echo "=== [WARN] 本地健康檢查未通過，請檢查 pm2 logs $APP_NAME ==="
   run_as "pm2 logs $APP_NAME --lines 30 --nostream" || true

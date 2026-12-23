@@ -26,7 +26,7 @@ ssh-keygen -t ed25519 -C "esggo@vps" -f ~/.ssh/esggo_vps
 cat ~/.ssh/esggo_vps.pub
 
 # 3. 等待約 1-2 分鐘，測試連通
-ssh -i ~/.ssh/esggo_vps.pub ubuntu@161.118.248.180
+ssh -i ~/.ssh/esggo_vps.pub ubuntu@<VPS_HOST>
 
 # 4. 一鍵 bootstrap（在 VPS 內）
 wget -O- https://raw.githubusercontent.com/DingJun1028/esggo_vps/main/bootstrap.sh | bash
@@ -90,9 +90,9 @@ mv ~/.ssh/esggo_vps ~/.ssh/esggo_vps.bak 2>/dev/null || true
 **範例 B：oci CLI 自動（若已有 API Token）**
 ```bash
 oci compute instance update \
-  --instance-id ocid1.instance.oc1..xxxx \
+  --instance-id <INSTANCE_OCID> \
   --ssh-authorized-keys-file ~/.ssh/esggo_vps.pub \
-  --region ap-tokyo-1
+  --region <REGION>
 ```
 
 ### 4.3 修復已知錯誤
@@ -122,7 +122,7 @@ oci compute instance update \
 - `NVAPI_KEY`（選填）
 
 ### 5.4 deployment paths
-- `VPS_HOST=161.118.248.180`
+- `VPS_HOST=<VPS_HOST>`
 - `VPS_SSH_PORT=22`
 - `VPS_DEPLOY_PATH=/opt/esggo`
 
